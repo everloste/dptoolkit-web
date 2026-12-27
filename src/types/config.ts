@@ -12,14 +12,15 @@ export interface ConfigDefinition {
 
 ////////// WIDGET OBJECT DEFINITIONS //////////
 
-export type InputWidgetDefinition = NumberWidget | SliderWidget | SwitchWidget;
+export type InputWidgetDefinition = NumberWidget | SliderWidget | SwitchWidget | TagWidget;
 export type WidgetDefinition =
 	| TextWidget
 	| ImageWidget
 	| NumberWidget
 	| SliderWidget
-	| SwitchWidget;
-export const inputTypes: ReadonlyArray<string> = ["number", "slider", "switch"];
+	| SwitchWidget
+	| TagWidget;
+export const inputTypes: ReadonlyArray<string> = ["number", "slider", "switch", "tag"];
 
 type TextWidget = {
 	type: "title" | "heading" | "text";
@@ -81,6 +82,19 @@ export type SwitchWidget = {
 	};
 
 	inputted_value: boolean; // technical, must not be in JSON definition
+};
+
+export type TagWidget = {
+	type: "tag";
+	text: string;
+	file: string;
+	method?: string;
+	methods?: Array<string>;
+	slots?: string | string[];
+
+	// toolkit internal
+	value: { default: string }; // original entries
+	inputted_value: string;
 };
 
 // CONFIG METHOD

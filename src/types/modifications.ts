@@ -11,7 +11,8 @@ export type DatapackChangeMethod =
 	| "add_int"
 	| "subtract_int"
 	| "remove"
-	| "pop";
+	| "pop"
+	| "set_tag";
 
 export const DatapackChangeMethods: ReadonlyArray<DatapackChangeMethod> = [
 	"multiply",
@@ -25,9 +26,16 @@ export const DatapackChangeMethods: ReadonlyArray<DatapackChangeMethod> = [
 	"subtract_int",
 	"remove",
 	"pop",
+	"set_tag",
 ];
 
-export const StringMethods: ReadonlyArray<DatapackChangeMethod> = ["add", "pop", "remove", "set"];
+export const StringMethods: ReadonlyArray<DatapackChangeMethod> = [
+	"add",
+	"pop",
+	"remove",
+	"set",
+	"set_tag",
+];
 
 export const NumberMethods: ReadonlyArray<DatapackChangeMethod> = [
 	"multiply",

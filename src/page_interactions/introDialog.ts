@@ -1,7 +1,6 @@
 const CURRENT_INTRO_VERSION = 2;
 
 export function showIntroIfNotShown() {
-
 	const introDialog = document.getElementById("intro-dialog") as HTMLDialogElement;
 	const closeIntroButton = introDialog.querySelector("button") as HTMLButtonElement;
 

@@ -83,6 +83,29 @@ export class ConfigClass {
 					}
 
 					inputElement!.addEventListener("input", updateDisplayedValue);
+				} else if (type === "tag") {
+					const tagFile = await zip.file(widget_object.file)?.async("text");
+					const entries: Array<any> = tagFile ? JSON.parse(tagFile).values : [];
+
+					const ids = entries.map((entry) => entry.id ?? entry);
+					widget_object.value = { default: ids.join("\n") };
+
+					const list = clone.querySelector(".tag-entries") as HTMLElement;
+					ids.forEach((id) => addTagEntry(list, id));
+
+					// also fires when leaving the input, so nothing typed is lost when exporting
+					inputElement!.addEventListener("change", () => {
+						inputElement!.value = inputElement!.value.trim();
+						if (!inputElement!.value || !inputElement!.reportValidity()) return;
+
+						const typed = inputElement!.value;
+						const id = typed.includes(":") ? typed : typed.replace(/^#?/, "$&minecraft:");
+						const existing = list.querySelector<HTMLInputElement>(`[value="${id}"]`);
+						if (existing) existing.checked = true;
+						else addTagEntry(list, id);
+
+						inputElement!.value = "";
+					});
 				} else if (type === "image") {
 					const imageFile = await zip.file(widget_object.file)?.async("blob");
 
@@ -126,7 +149,11 @@ export class ConfigClass {
 				const element_html = document.getElementById(element_id) as HTMLInputElement | null;
 
 				if (element_html != null) {
-					if (widget_object.type !== "switch") {
+					if (widget_object.type === "tag") {
+						const checked =
+							element_html.parentElement!.querySelectorAll<HTMLInputElement>(":checked");
+						widget_object.inputted_value = Array.from(checked, (entry) => entry.value).join("\n");
+					} else if (widget_object.type !== "switch") {
 						(widget_object as InputWidgetDefinition).inputted_value = parseFloat(
 							element_html.value,
 						);
@@ -199,6 +226,17 @@ export class ConfigClass {
 			}
 		}
 	}
+}
+
+function addTagEntry(list: HTMLElement, id: string) {
+	const checkbox = document.createElement("input");
+	checkbox.type = "checkbox";
+	checkbox.value = id;
+	checkbox.checked = true;
+
+	const label = document.createElement("label");
+	label.append(checkbox, id);
+	list.append(label);
 }
 
 function parseImageSize(dimension: string | number) {

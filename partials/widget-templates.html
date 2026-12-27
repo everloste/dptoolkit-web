@@ -39,6 +39,23 @@
 	</div>
 </template>
 
+<template id="tag-widget-template">
+	<div class="widget tag-widget widget-with-input">
+		<label class="widget-text">A tag</label>
+		<div class="tag-entries"></div>
+		<input
+			type="text"
+			class="widget-input"
+			id="widget-input-x"
+			placeholder="Type an ID and press Enter to add it"
+			title="An ID looks like minecraft:name, or #minecraft:name for a tag"
+			pattern="#?([a-z0-9_.\-]+:)?[a-z0-9_.\/\-]+"
+			spellcheck="false"
+			autocomplete="off"
+		/>
+	</div>
+</template>
+
 <template id="number-widget-template">
 	<div class="widget number-widget widget-with-input">
 		<label class="widget-text">A number box</label>

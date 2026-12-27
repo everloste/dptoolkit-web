@@ -651,8 +651,20 @@ function applyToValue(
 				json[last_key] = a;
 				break;
 
+			case "set_tag":
+				json[last_key] = setTagEntries(original_value, value as string);
+				break;
+
 			default:
 				break;
 		}
 	}
+}
+
+function setTagEntries(original: Array<any>, text: string) {
+	const ids = text.split("\n").filter(Boolean);
+	const kept = original.filter((entry) => ids.includes(entry.id ?? entry));
+	const keptIds = kept.map((entry) => entry.id ?? entry);
+	const added = ids.filter((id) => !keptIds.includes(id));
+	return [...kept, ...added.map((id) => ({ id, required: false }))];
 }

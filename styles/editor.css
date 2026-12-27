@@ -116,6 +116,22 @@
 	width: 15vw;
 }
 
+.tag-widget {
+	flex-direction: column;
+	align-items: stretch;
+	gap: 0.5em;
+
+	.widget-input {
+		width: 100%;
+	}
+
+	.tag-entries {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(26ch, 1fr));
+		gap: 0.25em 1em;
+	}
+}
+
 .widget-value {
 	display: flex;
 	flex-direction: row;
